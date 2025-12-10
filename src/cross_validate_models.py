@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold, cross_validate
-from models import build_log_reg_model, build_hgb_model
+from src.models import build_log_reg_model, build_hgb_model
 
 PROCESSED_PATH = Path("data/processed/preprocessed.csv")
 
