@@ -109,30 +109,45 @@ pip install -r requirements.txt
 
 Below are instructions for running the full ML workflow.
 
-1. **(Optional but recommended) Create a virtual environment**
+1. **Clone the repository (working_branch only)**
+    
+    To clone only the working branch of this project, use:
+    
+    ```bash
+    git clone --single-branch --branch working_branch https://gitlab.com/wgu-gitlab-environment/student-repos/slinds24/d683-advanced-ai-and-ml.git
+    ```
+
+    Then navigate into the project folder:
+    ```bash
+    cd d683-advanced-ai-and-ml
+    ```
+
+2. **Create a virtual environment (recommended)**
 
     ```bash
     python -m venv .venv
-    # Windows
-    .venv\Scripts\activate
-    # macOS / Linux
+    ```
+
+    Activate it:
+    #### macOS / Linux
+    ```bash
     source .venv/bin/activate
     ```
 
-2. **Install Python dependencies**
+3. **Install Python dependencies**
 
     ```bash
     pip install -r requirements.txt
     ```
 
-3. **Place the raw dataset**
+4. **Place the raw dataset**
 
     Your CSV should be located at:
     ```
     data/raw/loan_default.csv
     ```
 
-4. **Run preprocessing**
+5. **Run preprocessing**
 
     This step:
     - Cleans input data
@@ -152,7 +167,7 @@ Below are instructions for running the full ML workflow.
     - data/processed/preprocessed.csv
     - Preprocessors saved under models/prep/
 
-5. **Train baseline models (LR & HGB)**
+6. **Train baseline models (LR & HGB)**
   
     ```bash
     python -m src.train_model
@@ -162,7 +177,8 @@ Below are instructions for running the full ML workflow.
     - models/loan_default_log_reg.joblib
     - models/loan_default_hgb.joblib
 
-6. **Evaluate trained models**
+7. **Evaluate trained models**
+
     Computes:
     - Accuracy
     - Precision
@@ -177,7 +193,7 @@ Below are instructions for running the full ML workflow.
     python -m src.evaluate_model
     ```
 
-7. **Run cross-validation**
+8. **Run cross-validation**
 
     Uses 5-fold StratifiedKFold to evaluate model stability.
 
@@ -185,7 +201,7 @@ Below are instructions for running the full ML workflow.
     python -m src.cross_validate_models
     ```
 
-8. **Tune HistGradientBoosting hyperparameters**
+9. **Tune HistGradientBoosting hyperparameters**
 
     Uses RandomizedSearchCV to optimize:
     - learning rate
